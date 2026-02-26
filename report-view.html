@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Report | Mergen</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+
+        .bar-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .bar-bg {
+            height: 12px;
+            background: #F3F4F6;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--color-primary);
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+        <!-- Header Injected -->
+
+        <div class="dashboard-content" style="padding: 2rem 5%; background: #F9FAFB; min-height: 80vh;">
+
+            <div style="margin-bottom: 2rem;">
+                <a href="client-dashboard.html" class="btn btn-ghost btn-small">← Back to Dashboard</a>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; gap:1rem; flex-wrap:wrap;">
+                <h1 id="report-title">AI Insight Report</h1>
+                <div style="display:flex; gap:0.75rem;">
+                    <select id="report-survey-select" class="input-field" style="min-width:260px;"></select>
+                    <button id="btn-generate-report" class="btn btn-primary btn-medium">Generate AI Report</button>
+                    <button id="btn-download-csv" class="btn btn-outline btn-medium">Download CSV</button>
+                    <button id="btn-download-pdf" class="btn btn-outline btn-medium">Download PDF</button>
+                </div>
+            </div>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
+                <div style="background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; border-radius:999px; padding:0.35rem 0.75rem; font-size:0.8rem; font-weight:600;">
+                    Live Responses: <span id="live-response-count">0</span>
+                </div>
+                <div style="background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; border-radius:999px; padding:0.35rem 0.75rem; font-size:0.8rem; font-weight:600;">
+                    Last Updated: <span id="report-last-updated">-</span>
+                </div>
+                <div style="background:#FFF7ED; color:#9A3412; border:1px solid #FED7AA; border-radius:999px; padding:0.35rem 0.75rem; font-size:0.8rem; font-weight:600;">
+                    Auto-refresh: every 30s
+                </div>
+            </div>
+            <p style="color:#6B7280; margin-bottom:2rem;">Generate a detailed business-oriented report using completed survey responses and AI evaluation signals.</p>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 1.5rem;">AI Executive Summary</h3>
+                    <p id="report-summary" style="color:#4B5563; line-height:1.8;">
+                        Pick a survey, then click "Generate AI Report" to produce detailed insights.
+                    </p>
+                    <h3 style="margin: 1.5rem 0 0.75rem;">Methodology</h3>
+                    <p id="report-methodology" style="color:#6B7280; line-height:1.7;">-</p>
+                    <h3 style="margin: 1.5rem 0 0.75rem;">Recommended Actions</h3>
+                    <ul id="report-actions" style="padding-left:1.2rem; color:#374151; line-height:1.8;">
+                        <li>Awaiting AI report generation...</li>
+                    </ul>
+                    <h3 style="margin: 1.5rem 0 0.75rem;">Business Implications</h3>
+                    <ul id="report-implications" style="padding-left:1.2rem; color:#374151; line-height:1.8;">
+                        <li>Awaiting AI report generation...</li>
+                    </ul>
+                    <h3 style="margin: 1.5rem 0 0.75rem;">Risk Flags</h3>
+                    <ul id="report-risks" style="padding-left:1.2rem; color:#374151; line-height:1.8;">
+                        <li>Awaiting AI report generation...</li>
+                    </ul>
+                    <h3 style="margin: 1.5rem 0 0.75rem;">Next Research Suggestion</h3>
+                    <p id="report-next-research" style="color:#4B5563; line-height:1.8;">-</p>
+                </div>
+
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 1rem;">Key Metrics</h3>
+                    <div style="display:grid; gap:0.8rem;">
+                        <div style="display:flex; justify-content:space-between;"><span style="color:#6B7280;">Target Respondents</span><strong id="metric-target">0</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span style="color:#6B7280;">Completed Respondents</span><strong id="metric-completed">0</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span style="color:#6B7280;">Completion Rate</span><strong id="metric-rate">0%</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span style="color:#6B7280;">Avg Quality Score</span><strong id="metric-quality">0/100</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span style="color:#6B7280;">Confidence</span><strong id="metric-confidence">0%</strong></div>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #F3F4F6;">
+                        <div style="font-size: 0.9rem; color: #9CA3AF; margin-bottom: 0.5rem;">Top Findings</div>
+                        <ul id="report-findings" style="padding-left:1.2rem; color:#374151; line-height:1.6;">
+                            <li>Awaiting AI report generation...</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="margin-top:2rem; display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 1rem;">Top Mentioned Themes</h3>
+                    <canvas id="theme-insight-chart" height="120"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 1rem;">Response Tone Mix</h3>
+                    <canvas id="tone-insight-chart" height="120"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Injected -->
+    </div>
+
+    <script src="js/components.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="js/ai-report.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> 
+<script src="js/supabase-config.js"></script></body>
+
+</html>

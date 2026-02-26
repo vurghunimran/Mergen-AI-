@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewards | Mergen Community</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .reward-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #E5E7EB;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .reward-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .reward-img-container {
+            height: 140px;
+            background: #F9FAFB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #F3F4F6;
+            position: relative;
+        }
+
+        .reward-logo-text {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #374151;
+            letter-spacing: -0.5px;
+        }
+
+        .reward-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .reward-perk {
+            background: #FFF7ED;
+            color: #C2410C;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 99px;
+            width: fit-content;
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+
+<body style="background: #F8F9FA;">
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="sidebar-logo">
+                <img src="images/logo.svg" alt="Mergen Logo">
+                MERGEN
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="community-dashboard.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="community-my-surveys.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    My Surveys
+                </a>
+                <a href="community-earnings.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    Earnings
+                </a>
+                <a href="community-rewards.html" class="nav-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                        </polygon>
+                    </svg>
+                    Rewards
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar" id="avatar-initial">A</div>
+                <div class="user-info">
+                    <span class="user-name" id="sidebar-username">Community Member</span>
+                    <span class="user-badge">Elite Member</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dash-header">
+                <div class="header-title">Perks & Rewards</div>
+                <div class="header-actions">
+                    <!-- Bell -->
+                    <div id="notification-bell" style="position:relative; cursor:pointer;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <div
+                            style="position:absolute; top:0; right:2px; width:8px; height:8px; background:#EF4444; border-radius:50%; border:2px solid white;">
+                        </div>
+                        <!-- Dropdown -->
+                        <div id="notification-dropdown"
+                            style="display:none; position:absolute; top: 120%; right: 0; width: 320px; background: white; border: 1px solid #E5E7EB; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border-radius: 12px; z-index: 100; overflow:hidden;">
+                            <div
+                                style="padding: 1rem; border-bottom: 1px solid #F3F4F6; font-weight: 700; color: #111827; display: flex; justify-content: space-between;">
+                                <span>Notifications</span>
+                                <span style="font-size: 0.75rem; color: #E05D3A; cursor: pointer;">Mark all read</span>
+                            </div>
+                            <div class="notification-list" style="max-height: 300px; overflow-y: auto;">
+                                <div style="padding: 1rem; text-align:center; color:#6B7280; font-size:0.9rem;">No new
+                                    notifications</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div style="margin-bottom: 2rem;">
+                <h1 style="font-size: 1.8rem; font-weight: 800; color: #111827; margin:0;">Redeem Rewards</h1>
+                <p style="color: #6B7280; margin-top: 0.5rem;">Use your hard-earned credits to unlock exclusive local
+                    perks.</p>
+            </div>
+
+            <div id="rewards-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;"></div>
+        </main>
+    </div>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const bell = document.getElementById('notification-bell');
+            const dropdown = document.getElementById('notification-dropdown');
+            if (bell && dropdown) {
+                bell.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+                });
+                document.addEventListener('click', (e) => {
+                    if (!dropdown.contains(e.target) && !bell.contains(e.target)) {
+                        dropdown.style.display = 'none';
+                    }
+                });
+            }
+
+            if (typeof MergenDB === 'undefined') return;
+
+            const { data: profile } = await MergenDB.getProfile();
+            if (profile) {
+                const displayName = profile.full_name || 'Member';
+                document.getElementById('sidebar-username').innerText = displayName;
+                document.getElementById('avatar-initial').innerText = displayName.charAt(0);
+            }
+
+            await renderRewards(profile || {});
+        });
+
+        async function renderRewards(profile) {
+            const grid = document.getElementById('rewards-grid');
+            if (!grid) return;
+
+            const { data: rewards } = await MergenDB.getRewards();
+            const { data: redemptions } = await MergenDB.getRedemptions();
+            const redemptionMap = new Map((redemptions || []).map((r) => [r.reward_id, r]));
+
+            const balance = Number(profile.credit_balance ?? 0);
+            const byCompany = new Map();
+            (rewards || [])
+                .filter((r) => !r.is_withdraw_reward)
+                .forEach((reward) => {
+                    const key = String(reward.partner_name || '').trim().toLowerCase();
+                    if (!key) return;
+                    const existing = byCompany.get(key);
+                    if (!existing || Number(reward.cost_credits || 0) < Number(existing.cost_credits || 0)) {
+                        byCompany.set(key, reward);
+                    }
+                });
+            const companyRewards = Array.from(byCompany.values())
+                .sort((a, b) => Number(a.cost_credits || 0) - Number(b.cost_credits || 0))
+                .slice(0, 4);
+
+            grid.innerHTML = '';
+            companyRewards.forEach((reward) => {
+                const partnerName = reward.partner_name || 'Reward';
+                const normalizedPrefix = `${partnerName} - `;
+                const displayTitle = String(reward.title || '').startsWith(normalizedPrefix)
+                    ? String(reward.title).slice(normalizedPrefix.length)
+                    : (reward.title || 'Reward');
+
+                const redemption = redemptionMap.get(reward.id);
+                const canRedeem = balance >= reward.cost_credits && !redemption;
+
+                const card = document.createElement('div');
+                card.className = 'reward-card';
+                card.innerHTML = `
+                    <div class="reward-img-container" style="background:#111827;">
+                        <span class="reward-logo-text" style="color:white;">${partnerName}</span>
+                    </div>
+                    <div class="reward-body">
+                        <span class="reward-perk">${(reward.category || 'REWARD').toUpperCase()}</span>
+                        <h3 style="margin:0 0 0.5rem 0; color:#111827;">${displayTitle}</h3>
+                        <p style="color:#6B7280; font-size:0.9rem; margin-bottom:1.5rem;">${reward.description || ''}</p>
+                        <button class="btn btn-outline" style="width:100%; margin-top:auto; border-color:#E05D3A; color:#E05D3A;" ${canRedeem ? '' : 'disabled'}>
+                            ${redemption ? `Status: ${redemption.status}` : `Activate for ${reward.cost_credits} Credits`}
+                        </button>
+                    </div>
+                `;
+
+                const btn = card.querySelector('button');
+                if (btn && canRedeem) {
+                    btn.addEventListener('click', async () => {
+                        btn.innerText = 'Activating...';
+                        const { error } = await MergenDB.redeemReward(reward.id);
+                        if (error) {
+                            alert(error.message || 'Unable to redeem reward.');
+                            btn.innerText = `Activate for ${reward.cost_credits} Credits`;
+                            return;
+                        }
+                        await renderRewards(profile);
+                    });
+                }
+
+                grid.appendChild(card);
+            });
+        }
+    </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> 
+<script src="js/supabase-config.js"></script></body>
+
+</html>

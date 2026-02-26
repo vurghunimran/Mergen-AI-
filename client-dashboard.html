@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard | Mergen</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="js/theme.js"></script>
+    <script src="js/dashboard.js"></script>
+</head>
+
+<body style="background: #F8F9FA;">
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="sidebar-logo">
+                <img src="images/logo.svg" alt="Mergen Logo">
+                MERGEN
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="client-dashboard.html" class="nav-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="client-projects.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    My Projects
+                </a>
+                <a href="client-analytics.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    Analytics
+                </a>
+                <a href="client-settings.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar" id="avatar-initial" style="background: #E0E7FF; color: #4338CA;">C</div>
+                <div class="user-info">
+                    <span class="user-name" id="sidebar-username">Client User</span>
+                    <span class="user-badge">Corporate Account</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <header class="dash-header">
+                <div class="header-title">Client Dashboard</div>
+                <div class="header-actions">
+                    <a href="create-survey.html" class="btn btn-primary btn-small"
+                        style="font-size: 0.9rem; text-decoration: none;">+ New Survey</a>
+                    <!-- Notification Bell -->
+                    <div id="notification-bell" style="position:relative; cursor:pointer;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <!-- Notification Dot -->
+                        <div
+                            style="position:absolute; top:0; right:2px; width:8px; height:8px; background:#EF4444; border-radius:50%; border:2px solid white;">
+                        </div>
+
+                        <!-- Dropdown -->
+                        <div id="notification-dropdown"
+                            style="display:none; position:absolute; top: 120%; right: 0; width: 320px; background: white; border: 1px solid #E5E7EB; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border-radius: 12px; z-index: 100; overflow:hidden;">
+                            <div
+                                style="padding: 1rem; border-bottom: 1px solid #F3F4F6; font-weight: 700; color: #111827; display: flex; justify-content: space-between;">
+                                <span>Notifications</span>
+                                <span style="font-size: 0.75rem; color: #E05D3A; cursor: pointer;">Mark all as read</span>
+                            </div>
+                            <div class="notification-list" style="max-height: 300px; overflow-y: auto;">
+                                <div style="padding: 1rem; text-align:center; color:#6B7280; font-size:0.9rem;">
+                                    No new notifications
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Welcome -->
+            <div class="welcome-section">
+                <h1 id="welcome-msg">Welcome back! 👋</h1>
+                <p>Track your active research campaigns and audience insights.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-cards-grid">
+                <!-- Total Insights -->
+                <div class="dash-stat-card">
+                    <div class="trust-info">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                            <div style="background: #FFF1F2; padding: 6px; border-radius: 8px; color: #E11D48;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                </svg>
+                            </div>
+                            <h4 style="margin:0; font-size: 0.85rem; color: #6B7280; font-weight: 600;">TOTAL INSIGHTS
+                            </h4>
+                        </div>
+                        <div id="stat-total-insights" style="font-size: 2rem; font-weight: 700; color: #111827;">0</div>
+                        <span style="font-size: 0.85rem; color: #9CA3AF;">No data yet</span>
+                    </div>
+                </div>
+
+                <!-- Active Surveys -->
+                <div class="dash-stat-card">
+                    <div class="trust-info">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                            <div style="background: #EFF6FF; padding: 6px; border-radius: 8px; color: #2563EB;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="9 11 12 14 22 4"></polyline>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                                </svg>
+                            </div>
+                            <h4 style="margin:0; font-size: 0.85rem; color: #6B7280; font-weight: 600;">ACTIVE SURVEYS
+                            </h4>
+                        </div>
+                        <div id="stat-active-surveys" style="font-size: 2rem; font-weight: 700; color: #111827;">0</div>
+                        <span style="font-size: 0.85rem; color: #9CA3AF;">Create your first survey</span>
+                    </div>
+                </div>
+
+                <!-- Audience Reach -->
+                <div class="dash-stat-card">
+                    <div class="trust-info">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                            <div style="background: #FFF7ED; padding: 6px; border-radius: 8px; color: #E05D3A;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <h4 style="margin:0; font-size: 0.85rem; color: #6B7280; font-weight: 600;">AUDIENCE REACH
+                            </h4>
+                        </div>
+                        <div id="stat-audience-reach" style="font-size: 2rem; font-weight: 700; color: #111827;">~0</div>
+                        <span style="font-size: 0.85rem; color: #9CA3AF;">Potential respondents</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity / Projects -->
+            <div class="welcome-section">
+                <h1>Active Surveys</h1>
+            </div>
+
+            <!-- Active Surveys List Container -->
+            <div id="active-surveys-container">
+                <!-- Empty State (Default) -->
+                <div id="survey-empty-state" class="empty-state"
+                    style="text-align: center; padding: 5rem 2rem; background: white; border-radius: 16px; border: 1px dashed #E5E7EB; color: #6B7280;">
+                    <div
+                        style="background: #F3F4F6; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: #9CA3AF;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="12" y1="18" x2="12" y2="12"></line>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3 style="color: #111827; font-weight: 700; margin-bottom: 0.5rem;">No projects yet</h3>
+                    <p style="font-size: 0.95rem; margin-bottom: 2rem;">Create your first research project to start collecting insights.</p>
+                    <a href="create-survey.html" class="btn btn-primary btn-medium"
+                        style="text-decoration: none;">Create Project</a>
+                </div>
+                <!-- Dynamic List (Hidden by default) -->
+                <div id="survey-list-grid"
+                    style="display:none; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <!-- JS Injected Cards -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <style>
+        .active-survey-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #E5E7EB;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 6px 20px rgba(17, 24, 39, 0.04);
+        }
+
+        .active-survey-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .active-survey-status {
+            padding: 0.25rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: #ECFDF5;
+            color: #059669;
+            white-space: nowrap;
+        }
+
+        .active-survey-progress {
+            margin: 0.8rem 0 0.9rem;
+        }
+
+        .active-survey-progress-bar {
+            height: 8px;
+            background: #F3F4F6;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .active-survey-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #E05D3A, #F59E0B);
+        }
+
+        .active-survey-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+    </style>
+        <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (typeof MergenDB === 'undefined') return;
+
+            const { data: profile } = await MergenDB.getProfile();
+            if (profile) {
+                const displayName = profile.full_name || 'Client';
+                document.getElementById('welcome-msg').innerText = `Welcome back, ${displayName}! 👋`;
+                document.getElementById('sidebar-username').innerText = displayName;
+                document.getElementById('avatar-initial').innerText = displayName.charAt(0);
+            }
+
+            await loadClientDashboard();
+            await loadClientNotifications();
+            bindNotificationEvents();
+            setInterval(async () => {
+                await loadClientDashboard();
+                await loadClientNotifications();
+            }, 20000);
+        });
+
+        async function loadClientNotifications() {
+            const list = document.querySelector('.notification-list');
+            const bellDot = document.querySelector('#notification-bell > div');
+            if (!list) return;
+
+            let notifications = [];
+            try {
+                const result = await MergenDB.getNotifications();
+                notifications = result?.data || [];
+            } catch (error) {
+                console.error('Client notifications load failed:', error);
+            }
+
+            if (!notifications.length) {
+                list.innerHTML = '<div style="padding: 1rem; text-align:center; color:#6B7280; font-size:0.9rem;">No new notifications</div>';
+                if (bellDot) bellDot.style.display = 'none';
+                return;
+            }
+
+            const unread = notifications.filter((n) => !n.is_read);
+            if (bellDot) bellDot.style.display = unread.length ? 'block' : 'none';
+
+            list.innerHTML = notifications.slice(0, 10).map((n) => `
+                <div style="padding:0.85rem 1rem; border-bottom:1px solid #F3F4F6; ${n.is_read ? '' : 'background:#FFF7ED;'}">
+                    <div style="font-weight:600; color:#111827; font-size:0.9rem;">${n.title || 'Notification'}</div>
+                    <div style="color:#6B7280; font-size:0.82rem; margin-top:0.2rem;">${n.body || ''}</div>
+                </div>
+            `).join('');
+        }
+
+        function bindNotificationEvents() {
+            const bell = document.getElementById('notification-bell');
+            const dropdown = document.getElementById('notification-dropdown');
+            if (!bell || !dropdown) return;
+
+            bell.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                const isOpen = dropdown.style.display === 'block';
+                dropdown.style.display = isOpen ? 'none' : 'block';
+                if (!isOpen) {
+                    try {
+                        const result = await MergenDB.getNotifications();
+                        const unreadIds = (result?.data || []).filter((n) => !n.is_read).map((n) => n.id);
+                        if (unreadIds.length) {
+                            await MergenDB.markNotificationsRead(unreadIds);
+                        }
+                        await loadClientNotifications();
+                    } catch (error) {
+                        console.error('Failed to mark notifications read:', error);
+                    }
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!bell.contains(e.target)) {
+                    dropdown.style.display = 'none';
+                }
+            });
+        }
+
+        async function loadClientDashboard() {
+            const { data: surveys, error } = await MergenDB.getClientSurveys();
+            if (error) {
+                console.error('Client dashboard load failed:', error);
+                return;
+            }
+
+            const liveStatuses = new Set(['published', 'active', 'Active', 'draft', 'Draft']);
+            let activeSurveys = (surveys || []).filter((s) => liveStatuses.has(String(s.status || '')));
+            if (!activeSurveys.length) {
+                activeSurveys = surveys || [];
+            }
+            const activeCount = activeSurveys.length;
+            const reach = activeSurveys.reduce(
+                (sum, s) => sum + Number(s.respondent_limit || s.respondents_limit || 0),
+                0
+            );
+
+            let paidCount = 0;
+            const surveyMetrics = {};
+            if (surveys?.length) {
+                const { data: assignments } = await supabaseClient
+                    .from('survey_assignments')
+                    .select('survey_id,status')
+                    .in('survey_id', surveys.map((s) => s.id));
+                paidCount = (assignments || []).filter((a) => a.status === 'paid').length;
+
+                (assignments || []).forEach((a) => {
+                    const id = a.survey_id;
+                    if (!surveyMetrics[id]) {
+                        surveyMetrics[id] = { paid: 0, submitted: 0, started: 0, available: 0 };
+                    }
+                    if (a.status === 'paid') surveyMetrics[id].paid += 1;
+                    if (a.status === 'submitted') surveyMetrics[id].submitted += 1;
+                    if (a.status === 'started') surveyMetrics[id].started += 1;
+                    if (a.status === 'available') surveyMetrics[id].available += 1;
+                });
+            }
+
+            const insightsEl = document.getElementById('stat-total-insights');
+            const activeEl = document.getElementById('stat-active-surveys');
+            const reachEl = document.getElementById('stat-audience-reach');
+            if (insightsEl) insightsEl.innerText = String(paidCount);
+            if (activeEl) activeEl.innerText = String(activeCount);
+            if (reachEl) reachEl.innerText = `~${reach}`;
+
+            renderActiveSurveys(activeSurveys, surveyMetrics);
+        }
+
+        function renderActiveSurveys(activeSurveys, surveyMetrics = {}) {
+            const container = document.getElementById('active-surveys-container');
+            const empty = document.getElementById('survey-empty-state');
+
+            if (!activeSurveys.length) {
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            container.innerHTML = '';
+
+            activeSurveys.forEach((survey) => {
+                const card = document.createElement('div');
+                card.className = 'active-survey-card';
+                card.setAttribute('data-survey-id', survey.id);
+                const metrics = surveyMetrics[survey.id] || { paid: 0, submitted: 0, started: 0, available: 0 };
+                const completed = Number(metrics.paid || 0);
+                const limit = Number(survey.respondent_limit || survey.respondents_limit || 0);
+                const progress = limit > 0 ? Math.min(100, Math.round((completed / limit) * 100)) : 0;
+                const surveyStatus = String(survey.status || 'live');
+                const statusColor = (surveyStatus.toLowerCase() === 'closed') ? '#EF4444' : '#059669';
+                const statusBg = (surveyStatus.toLowerCase() === 'closed') ? '#FEF2F2' : '#ECFDF5';
+
+                card.innerHTML = `
+                    <div class="active-survey-head">
+                        <div>
+                            <h3 style="margin:0 0 0.35rem 0; color:#111827;">${survey.title}</h3>
+                            <div style="color:#6B7280; font-size:0.9rem;">${survey.description || ''}</div>
+                        </div>
+                        <span class="active-survey-status" style="background:${statusBg}; color:${statusColor};">${surveyStatus}</span>
+                    </div>
+                    <div class="active-survey-progress">
+                        <div style="display:flex; justify-content:space-between; color:#6B7280; font-size:0.82rem; margin-bottom:0.35rem;">
+                            <span>Respondent progress</span>
+                            <span>${completed} / ${limit || 0}</span>
+                        </div>
+                        <div class="active-survey-progress-bar">
+                            <div class="active-survey-progress-fill" style="width:${progress}%;"></div>
+                        </div>
+                    </div>
+                    <div class="active-survey-actions">
+                        <button class="btn btn-small" style="background:#FFF7ED; color:#EA580C; border:1px solid #FDBA74;" onclick="window.location.href='report-view.html?id=${survey.id}'">Open Report</button>
+                        <button class="btn btn-outline btn-small" onclick="downloadRawData('${survey.id}')">Download Raw Data</button>
+                        <button class="btn btn-outline btn-small" onclick="closeSurvey('${survey.id}')">Close</button>
+                        <button class="btn btn-small js-delete-btn" style="background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5;" onclick="deleteSurvey('${survey.id}', this)">Delete</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function closeSurvey(surveyId) {
+            const ok = confirm('Close this survey? It will stop collecting new responses.');
+            if (!ok) return;
+            if (!window.MergenDB) return;
+
+            const { error } = await MergenDB.closeSurvey(surveyId);
+            if (error) {
+                console.error('Close survey failed:', error);
+                alert(error.message || 'Failed to close survey.');
+                return;
+            }
+            await loadClientDashboard();
+        }
+
+        async function deleteSurvey(surveyId, btnEl) {
+            const ok = confirm('Delete this survey permanently?');
+            if (!ok) return;
+            if (!window.MergenDB) return;
+
+            const card = document.querySelector(`.active-survey-card[data-survey-id="${surveyId}"]`);
+            const prevText = btnEl ? btnEl.innerText : '';
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerText = 'Deleting...';
+            }
+            if (card) {
+                card.style.opacity = '0.6';
+                card.style.pointerEvents = 'none';
+            }
+
+            const { error } = await MergenDB.deleteSurvey(surveyId);
+            if (error) {
+                console.error('Delete survey failed:', error);
+                alert(error.message || 'Failed to delete survey.');
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerText = prevText || 'Delete';
+                }
+                if (card) {
+                    card.style.opacity = '1';
+                    card.style.pointerEvents = 'auto';
+                }
+                return;
+            }
+            if (card) {
+                card.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(-6px)';
+                setTimeout(() => card.remove(), 220);
+            }
+            await loadClientDashboard();
+        }
+
+        async function downloadRawData(surveyId) {
+            if (!window.supabaseClient) {
+                alert('Backend not ready.');
+                return;
+            }
+            const format = (prompt('Choose format: type CSV or PDF', 'CSV') || '').trim().toLowerCase();
+            if (!format || (format !== 'csv' && format !== 'pdf')) return;
+
+            const { data: responses, error } = await supabaseClient
+                .from('survey_responses')
+                .select('id, created_at, completion_time_seconds, answers')
+                .eq('survey_id', surveyId)
+                .order('created_at', { ascending: false });
+            if (error) {
+                alert(error.message || 'Failed to load responses.');
+                return;
+            }
+
+            const rows = (responses || []).map((r, idx) => ({
+                respondent: `Respondent-${String(idx + 1).padStart(3, '0')}`,
+                submitted_at: new Date(r.created_at).toLocaleString(),
+                completion_seconds: Number(r.completion_time_seconds || 0),
+                answers_json: JSON.stringify(r.answers || {})
+            }));
+
+            if (format === 'csv') {
+                const headers = ['Respondent', 'Submitted At', 'Completion Seconds', 'Answers JSON'];
+                const csvRows = rows.map((row) => [
+                    row.respondent,
+                    row.submitted_at,
+                    row.completion_seconds,
+                    row.answers_json
+                ]);
+                const csv = [headers, ...csvRows]
+                    .map((cols) => cols.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','))
+                    .join('\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `survey-${surveyId}-raw-data.csv`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                return;
+            }
+
+            const tableRows = rows.map((row) => `
+                <tr>
+                    <td>${row.respondent}</td>
+                    <td>${row.submitted_at}</td>
+                    <td>${row.completion_seconds}</td>
+                    <td style="max-width:520px; word-break:break-word;">${row.answers_json}</td>
+                </tr>
+            `).join('');
+            const html = `
+                <html><head><title>Survey Raw Data</title>
+                <style>
+                    body { font-family: Inter, Arial, sans-serif; padding: 24px; color: #111827; }
+                    h1 { margin-bottom: 12px; }
+                    table { width: 100%; border-collapse: collapse; }
+                    th, td { border: 1px solid #E5E7EB; padding: 8px; text-align: left; vertical-align: top; }
+                    th { background: #F9FAFB; }
+                </style>
+                </head><body>
+                    <h1>Survey Raw Data (${surveyId})</h1>
+                    <table>
+                        <thead><tr><th>Respondent</th><th>Submitted At</th><th>Completion Seconds</th><th>Answers JSON</th></tr></thead>
+                        <tbody>${tableRows || '<tr><td colspan="4">No responses yet.</td></tr>'}</tbody>
+                    </table>
+                </body></html>
+            `;
+            const win = window.open('', '_blank');
+            if (!win) {
+                alert('Pop-up blocked. Allow popups to export PDF.');
+                return;
+            }
+            win.document.open();
+            win.document.write(html);
+            win.document.close();
+            win.focus();
+            win.print();
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+</body>
+
+</html>

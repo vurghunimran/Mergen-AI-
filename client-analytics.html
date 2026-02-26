@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | Mergen</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="js/theme.js"></script>
+    <style>
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid #E5E7EB;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6B7280;
+        }
+
+        .trend-up {
+            color: #10B981;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .trend-down {
+            color: #EF4444;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .charts-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid #E5E7EB;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Simple CSS Bar Chart for Region */
+        .region-bar {
+            margin-bottom: 1rem;
+        }
+
+        .region-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+
+        .bar-bg {
+            height: 8px;
+            background: #F3F4F6;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #EA580C;
+            border-radius: 4px;
+        }
+
+        /* Table */
+        .analytics-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .analytics-table th {
+            text-align: left;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #9CA3AF;
+            font-weight: 600;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .analytics-table td {
+            padding: 1rem 0;
+            border-bottom: 1px solid #F9FAFB;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .tag {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .tag-millennial {
+            background: #E0E7FF;
+            color: #4338CA;
+        }
+
+        .tag-global {
+            background: #FFEDD5;
+            color: #C2410C;
+        }
+
+        .tag-tech {
+            background: #F3E8FF;
+            color: #7E22CE;
+        }
+    </style>
+</head>
+
+<body style="background: #F8F9FA;">
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="sidebar-logo">
+                <img src="images/logo.svg" alt="Mergen Logo">
+                MERGEN
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="client-dashboard.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="client-projects.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    My Projects
+                </a>
+                <a href="client-analytics.html" class="nav-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    Analytics
+                </a>
+                <a href="client-settings.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+            <div class="sidebar-user">
+                <div class="user-avatar" id="avatar-initial" style="background: #E0E7FF; color: #4338CA;">C</div>
+                <div class="user-info">
+                    <span class="user-name" id="sidebar-username">Client User</span>
+                    <span class="user-badge">Enterprise Account</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <div style="margin-bottom: 2rem;">
+                <h1 style="font-size: 1.8rem; font-weight: 800; color: #111827; margin:0;">Company Analytics Overview
+                </h1>
+                <p style="color: #6B7280; margin-top: 0.25rem;">REAL-TIME INSIGHT ENGINE</p>
+            </div>
+
+            <!-- 1. Stats Grid -->
+            <div class="analytics-grid">
+                <!-- Total Resp -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #FFF7ED; color: #E05D3A;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items: flex-end;">
+                        <div>
+                            <div class="stat-label">Total Respondents</div>
+                            <div class="stat-value" id="stat-total-resp">0</div>
+                        </div>
+                        <div class="trend-up">↗ +0%</div>
+                    </div>
+                </div>
+                <!-- Trust Score -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #EFF6FF; color: #3B82F6;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items: flex-end;">
+                        <div>
+                            <div class="stat-label">Average Trust Score</div>
+                            <div class="stat-value"><span id="stat-trust">0</span><span
+                                    style="font-size:1rem; color:var(--color-text-light); font-weight: 500;">/100</span>
+                            </div>
+                        </div>
+                        <div class="trend-up">↗ +0%</div>
+                    </div>
+                </div>
+                <!-- Live Surveys -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #F3E8FF; color: #9333EA;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="9 11 12 14 22 4"></polyline>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items: flex-end;">
+                        <div>
+                            <div class="stat-label">Live Surveys</div>
+                            <div class="stat-value" id="stat-live-surveys">0</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Response Time -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #ECFDF5; color: #10B981;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items: flex-end;">
+                        <div>
+                            <div class="stat-label">Avg. Response Time</div>
+                            <div class="stat-value"><span id="stat-resp-time">0</span><span
+                                    style="font-size:1rem; color:var(--color-text-light); font-weight: 500;">m</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Charts Section -->
+            <div class="charts-section">
+                <!-- Main Engagement Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 style="margin:0; font-size: 1.1rem; color: var(--color-text);">Total Survey Engagement</h3>
+                        <select
+                            style="background: var(--color-background); border: 1px solid var(--color-border); padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; outline: none;">
+                            <option>Last 6 months</option>
+                            <option>Last year</option>
+                        </select>
+                    </div>
+                    <div
+                        style="height: 250px; display: flex; align-items: flex-end; justify-content: space-between; padding: 1rem 0; position: relative;">
+                        <!-- SVG Line Chart Mock -->
+                        <svg viewBox="0 0 500 200" preserveAspectRatio="none"
+                            style="width: 100%; height: 100%; overflow: visible;">
+                            <!-- Grid lines -->
+                            <line x1="0" y1="200" x2="500" y2="200" stroke="var(--color-border)" stroke-width="1">
+                            </line>
+                            <line x1="0" y1="150" x2="500" y2="150" stroke="var(--color-border)" stroke-width="1">
+                            </line>
+                            <line x1="0" y1="100" x2="500" y2="100" stroke="var(--color-border)" stroke-width="1">
+                            </line>
+                            <line x1="0" y1="50" x2="500" y2="50" stroke="var(--color-border)" stroke-width="1"></line>
+
+                            <!-- The Curve -->
+                            <!-- (0,200) start (500,0) end approx -->
+                            <path d="M0 200 C 100 180, 200 220, 250 150 S 400 100, 500 20" fill="url(#gradient)"
+                                stroke="#EA580C" stroke-width="3" stroke-linecap="round"></path>
+
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#EA580C" stop-opacity="0.2" />
+                                    <stop offset="100%" stop-color="#EA580C" stop-opacity="0" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; color: var(--color-text-light); font-size: 0.75rem; margin-top: 0.5rem;">
+                        <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span>
+                    </div>
+                </div>
+
+                <!-- Region Breakdown -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 style="margin:0; font-size: 1.1rem; color: var(--color-text);">Reach by Region</h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-light)"
+                            stroke-width="2" style="cursor: pointer;">
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <circle cx="19" cy="12" r="1"></circle>
+                            <circle cx="5" cy="12" r="1"></circle>
+                        </svg>
+                    </div>
+
+                    <div id="region-bars" style="margin-top: 1.5rem;"></div>
+                    <div id="region-empty" style="display:none; padding: 1rem; color: var(--color-text-light);">No responses yet.</div>
+                </div>
+            </div>
+
+            <!-- 3. Recent Table -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 style="margin:0; font-size: 1.1rem; color: var(--color-text);">Recent AI-Targeted Surveys</h3>
+                    <a href="client-projects.html"
+                        style="font-size: 0.9rem; color: #E05D3A; text-decoration: none; font-weight: 600;">View All</a>
+                </div>
+
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Survey Title</th>
+                            <th>Audience Group</th>
+                            <th>Status</th>
+                            <th>Responses</th>
+                            <th>Sentiment</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analytics-table-body">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+                <div id="analytics-empty"
+                    style="display:none; text-align:center; padding: 2rem; color: var(--color-text-light);">No data
+                    available yet.</div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Reusing dashboard.js for user session, but it might error on missing elements so we should be careful or add conditional checks in dashboard.js -->
+        <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (typeof MergenDB === 'undefined') return;
+
+            const { data: profile } = await MergenDB.getProfile();
+            if (profile) {
+                const displayName = profile.full_name || 'Client';
+                document.getElementById('sidebar-username').innerText = displayName;
+                document.getElementById('avatar-initial').innerText = displayName.charAt(0);
+            }
+
+            await loadAnalytics();
+        });
+
+        async function loadAnalytics() {
+            const { data: surveys } = await MergenDB.getClientSurveys();
+            const list = surveys || [];
+
+            if (!list.length) {
+                setEmptyAnalytics();
+                return;
+            }
+
+            const selected = list[0];
+
+            const { count: paidCount } = await supabaseClient
+                .from('survey_assignments')
+                .select('id', { count: 'exact', head: true })
+                .eq('survey_id', selected.id)
+                .eq('status', 'paid');
+
+            const { data: responses } = await supabaseClient
+                .from('survey_responses')
+                .select('completion_time_seconds')
+                .eq('survey_id', selected.id);
+
+            const totalResponses = paidCount || 0;
+            const avgSeconds = (responses || []).reduce((sum, r) => sum + Number(r.completion_time_seconds || 0), 0) / (responses?.length || 1);
+            const avgMinutes = responses?.length ? Math.round((avgSeconds / 60) * 10) / 10 : 0;
+
+            document.getElementById('stat-total-resp').innerText = totalResponses;
+            document.getElementById('stat-live-surveys').innerText = list.filter((s) => s.status === 'published').length;
+            document.getElementById('stat-resp-time').innerText = avgMinutes;
+            document.getElementById('stat-trust').innerText = '—';
+
+            if (!responses?.length) {
+                document.getElementById('analytics-empty').style.display = 'block';
+                document.getElementById('region-empty').style.display = 'block';
+                document.getElementById('region-bars').innerHTML = '';
+                return;
+            }
+
+            document.getElementById('analytics-empty').style.display = 'none';
+
+            await renderRegion(selected.id);
+            renderSurveyTable(list);
+        }
+
+        async function renderRegion(surveyId) {
+            const regionBars = document.getElementById('region-bars');
+            const empty = document.getElementById('region-empty');
+            const { data: regions } = await supabaseClient.rpc('get_survey_region_counts', { p_survey_id: surveyId });
+
+            if (!regions?.length) {
+                empty.style.display = 'block';
+                regionBars.innerHTML = '';
+                return;
+            }
+
+            empty.style.display = 'none';
+            const max = Math.max(...regions.map((r) => r.respondent_count));
+            regionBars.innerHTML = regions.map((r) => {
+                const pct = Math.round((r.respondent_count / max) * 100);
+                return `
+                    <div class="region-bar">
+                        <div class="region-info"><span>${r.region || 'Unknown'}</span><span>${r.respondent_count}</span></div>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: ${pct}%;"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSurveyTable(surveys) {
+            const tbody = document.getElementById('analytics-table-body');
+            if (!tbody) return;
+
+            tbody.innerHTML = '';
+            surveys.forEach((s) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div style="font-weight: 600;">${s.title}</div>
+                        <div style="font-size: 0.75rem; color: var(--color-text-light);">ID: ${s.id.slice(0, 8)}</div>
+                    </td>
+                    <td><span class="tag tag-millennial">${(s.target_location_regions || ['Global']).join(', ')}</span></td>
+                    <td><span class="status-dot" style="background: #10B981;"></span>${s.status}</td>
+                    <td>—</td>
+                    <td style="color: var(--color-text-light); font-weight: 600;">${s.status === 'published' ? 'Live' : 'Draft'}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function setEmptyAnalytics() {
+            document.getElementById('stat-total-resp').innerText = '0';
+            document.getElementById('stat-live-surveys').innerText = '0';
+            document.getElementById('stat-resp-time').innerText = '0';
+            document.getElementById('analytics-empty').style.display = 'block';
+            document.getElementById('region-empty').style.display = 'block';
+            document.getElementById('region-bars').innerHTML = '';
+        }
+    </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> 
+<script src="js/supabase-config.js"></script></body>
+
+</html>

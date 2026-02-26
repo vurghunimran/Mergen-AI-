@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Access | Mergen</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body style="background: #0B0E14;">
+
+    <div class="auth-split-wrapper">
+        <!-- Left Panel (Community Theme) -->
+        <div class="auth-left-panel" style="background: linear-gradient(135deg, #1E1B4B 0%, #0B0E14 100%);">
+            <div>
+                <a href="index.html" class="auth-brand" style="text-decoration: none;">
+                    <img src="images/logo.svg" alt="Mergen Logo" style="height: 32px;">
+                    MERGEN
+                </a>
+            </div>
+
+            <div class="auth-hero-text">
+                <div class="secure-badge"
+                    style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border-color: rgba(99, 102, 241, 0.3);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    Verified Community
+                </div>
+                <h1>Turn your insights into <span>real rewards</span></h1>
+                <p>Join millions of participants shaping the future of global brands. Share your opinion, influence products, and get paid instantly.</p>
+            </div>
+
+            <div class="trusted-section">
+                <div class="trusted-label">REDEEM REWARDS WITH</div>
+                <div class="trusted-logos">
+                    <div class="trust-logo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <line x1="2" y1="10" x2="22" y2="10" />
+                        </svg>
+                        PayPal
+                    </div>
+                    <div class="trust-logo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="3" y="2" width="18" height="20" rx="2" />
+                            <line x1="12" y1="18" x2="12" y2="18" />
+                        </svg>
+                        Gift Cards
+                    </div>
+                    <div class="trust-logo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M16 8l-8 8" />
+                            <path d="M8 8l8 8" />
+                        </svg>
+                        Crypto
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel (Form) -->
+        <div class="auth-right-panel">
+            <div class="auth-form-header">
+                <h2 id="auth-header-title">Join the Community</h2>
+                <p id="auth-header-desc">Sign up to share your perspective and get paid.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <div class="auth-tab" id="tab-login" onclick="switchCommunityTab('login')">Log In</div>
+                <div class="auth-tab active" id="tab-signup" onclick="switchCommunityTab('signup')">Sign Up</div>
+            </div>
+
+            <form id="auth-form">
+                <!-- First Name Fields -->
+                <div class="signup-only form-grid">
+                    <div class="dark-input-group">
+                        <label class="dark-label">First Name</label>
+                        <input type="text" class="dark-input" placeholder="First Name" name="name">
+                    </div>
+                    <div class="dark-input-group">
+                        <label class="dark-label">Last Name</label>
+                        <input type="text" class="dark-input" placeholder="Last Name" name="surname">
+                    </div>
+                </div>
+
+                <!-- Demographics Row 1 -->
+                <div class="signup-only form-grid">
+                    <div class="dark-input-group">
+                        <label class="dark-label">Age</label>
+                        <input type="number" class="dark-input" placeholder="25" name="age">
+                    </div>
+                    <div class="dark-input-group">
+                        <label class="dark-label">Gender</label>
+                        <select class="dark-input" name="gender">
+                            <option value="" disabled selected>Select</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="signup-only form-grid">
+                    <div class="dark-input-group">
+                        <label class="dark-label">Phone Number</label>
+                        <input type="tel" class="dark-input" placeholder="+1 (555) 000-0000" name="phone">
+                    </div>
+                    <div class="dark-input-group">
+                        <label class="dark-label">Email</label>
+                        <input type="email" id="community-email-signup" class="dark-input" placeholder="jane@example.com" name="email_signup">
+                    </div>
+                </div>
+
+                <!-- Use this email if Login mode -->
+                <div class="login-only dark-input-group" style="display:none;">
+                    <label class="dark-label">Email Address</label>
+                    <input type="email" id="community-login-email" class="dark-input" placeholder="jane@example.com">
+                </div>
+
+                <!-- Job & Income -->
+                <div class="signup-only form-grid">
+                    <div class="dark-input-group">
+                        <label class="dark-label">Job Title</label>
+                        <select class="dark-input" name="job" id="community-job-select">
+                            <option value="" disabled selected>Select Job Title</option>
+                            <option>Software Engineer</option>
+                            <option>Frontend Developer</option>
+                            <option>Backend Developer</option>
+                            <option>Mobile Developer</option>
+                            <option>Data Analyst</option>
+                            <option>Data Scientist</option>
+                            <option>AI/ML Engineer</option>
+                            <option>Cybersecurity Specialist</option>
+                            <option>QA Engineer</option>
+                            <option>Product Manager</option>
+                            <option>Project Manager</option>
+                            <option>UX/UI Designer</option>
+                            <option>Graphic Designer</option>
+                            <option>Digital Marketer</option>
+                            <option>Sales Manager</option>
+                            <option>Business Analyst</option>
+                            <option>Financial Analyst</option>
+                            <option>Accountant</option>
+                            <option>Bank Employee</option>
+                            <option>Lawyer</option>
+                            <option>HR Specialist</option>
+                            <option>Teacher</option>
+                            <option>Lecturer</option>
+                            <option>Doctor</option>
+                            <option>Nurse</option>
+                            <option>Pharmacist</option>
+                            <option>Engineer (Civil/Mechanical)</option>
+                            <option>Architect</option>
+                            <option>Real Estate Agent</option>
+                            <option>Customer Support Specialist</option>
+                            <option>Entrepreneur</option>
+                            <option>Freelancer</option>
+                            <option>Student</option>
+                            <option>Other (Write manually)</option>
+                        </select>
+                        <input type="text" class="dark-input" placeholder="Write your job title" id="community-job-other"
+                            style="display:none; margin-top:0.5rem;">
+                    </div>
+                    <div class="dark-input-group">
+                        <label class="dark-label">Salary Range (AZN)</label>
+                        <select class="dark-input" name="salary" id="community-salary-select">
+                            <option value="" disabled selected>Select Range</option>
+                            <option value="under-700">Under 700 manat</option>
+                            <option value="700-1500">700 - 1500 manat</option>
+                            <option value="1500-3000">1500 - 3000 manat</option>
+                            <option value="3000-5000">3000 - 5000 manat</option>
+                            <option value="5000-plus">5000 manat +</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="signup-only form-grid">
+                    <div class="dark-input-group">
+                        <label class="dark-label">Family Status</label>
+                        <select class="dark-input" name="family">
+                            <option value="single">Single</option>
+                            <option value="married">Married</option>
+                            <option value="divorced">Divorced</option>
+                        </select>
+                    </div>
+                    <div class="dark-input-group">
+                        <label class="dark-label">Education Level</label>
+                        <select class="dark-input" name="education_level" id="community-education-select">
+                            <option value="" disabled selected>Select Education</option>
+                            <option value="High School">High School</option>
+                            <option value="Bachelor's">Bachelor's</option>
+                            <option value="Master's">Master's</option>
+                            <option value="PhD">PhD</option>
+                            <option value="Vocational">Vocational</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="signup-only form-grid">
+                    <div class="dark-input-group">
+                        <label class="dark-label">Car Count</label>
+                        <input type="number" class="dark-input" placeholder="0" name="cars">
+                    </div>
+                </div>
+
+                <div class="signup-only dark-input-group">
+                    <label class="dark-label">Region</label>
+                                        <select class="dark-input" name="region" id="community-region-select">
+                        <option value="" disabled selected>Select Region</option>
+                        <option>Absheron</option>
+                        <option>Aran</option>
+                        <option>Daglig Shirvan</option>
+                        <option>Ganja-Dashkasan</option>
+                        <option>Gazakh-Tovuz</option>
+                        <option>Guba-Khachmaz</option>
+                        <option>Karabakh</option>
+                        <option>Lankaran-Astara</option>
+                        <option>Mil-Mughan</option>
+                        <option>Nakhchivan</option>
+                        <option>Sheki-Zagatala</option>
+                        <option>Shirvan-Salyan</option>
+                        <option>East Zangezur</option>
+                        <option>Baku</option>
+                        <option>Abroad</option>
+                    </select>
+
+                </div>
+
+                <div class="signup-only dark-input-group">
+                    <label class="dark-label">Interests (choose up to 3)</label>
+                    <div id="community-interests-grid"
+                        style="display:grid; grid-template-columns: 1fr 1fr; gap:0.45rem; max-height:220px; overflow:auto; border:1px solid #2D3748; border-radius:8px; padding:0.65rem;">
+                        <label><input type="checkbox" name="interests" value="Technology"> Technology</label>
+                        <label><input type="checkbox" name="interests" value="Finance & Banking"> Finance & Banking</label>
+                        <label><input type="checkbox" name="interests" value="Healthcare"> Healthcare</label>
+                        <label><input type="checkbox" name="interests" value="Education"> Education</label>
+                        <label><input type="checkbox" name="interests" value="E-commerce"> E-commerce</label>
+                        <label><input type="checkbox" name="interests" value="Retail"> Retail</label>
+                        <label><input type="checkbox" name="interests" value="Telecom"> Telecom</label>
+                        <label><input type="checkbox" name="interests" value="Media & Entertainment"> Media & Entertainment</label>
+                        <label><input type="checkbox" name="interests" value="Gaming"> Gaming</label>
+                        <label><input type="checkbox" name="interests" value="Travel & Tourism"> Travel & Tourism</label>
+                        <label><input type="checkbox" name="interests" value="Hospitality"> Hospitality</label>
+                        <label><input type="checkbox" name="interests" value="Food & Beverage"> Food & Beverage</label>
+                        <label><input type="checkbox" name="interests" value="Real Estate"> Real Estate</label>
+                        <label><input type="checkbox" name="interests" value="Construction"> Construction</label>
+                        <label><input type="checkbox" name="interests" value="Automotive"> Automotive</label>
+                        <label><input type="checkbox" name="interests" value="Energy"> Energy</label>
+                        <label><input type="checkbox" name="interests" value="Agriculture"> Agriculture</label>
+                        <label><input type="checkbox" name="interests" value="Fashion & Beauty"> Fashion & Beauty</label>
+                        <label><input type="checkbox" name="interests" value="Public Services"> Public Services</label>
+                        <label><input type="checkbox" name="interests" value="NGO & Social Impact"> NGO & Social Impact</label>
+                    </div>
+                    <div id="community-interests-note" style="font-size:0.75rem; color:#9CA3AF; margin-top:0.35rem;">0 / 3 selected</div>
+                </div>
+
+                <!-- Password (Common) -->
+                <div class="dark-input-group">
+                    <label class="dark-label">Password</label>
+                    <input type="password" id="community-password" class="dark-input" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn btn-auth-action"
+                    style="background: linear-gradient(90deg, #6366F1 0%, #8B5CF6 100%);">Join Community →</button>
+            </form>
+
+            <div class="auth-bottom-link">
+                <span id="footer-text">Already have an account?</span>
+                <a href="#" onclick="switchCommunityTab('login'); return false;">Log In</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/community-auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> 
+<script src="js/supabase-config.js"></script></body>
+
+</html>

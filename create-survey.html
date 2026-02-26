@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Create Survey | Mergen</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/create-survey.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+        <!-- Header Injected -->
+
+        <div class="dashboard-content" style="padding: 2rem 5%; background: #F9FAFB; min-height: 100vh;">
+
+            <div class="create-survey-header">
+                <h1>Create New Survey</h1>
+                <p>Configure your target audience and survey parameters.</p>
+            </div>
+
+            <!-- Stepper -->
+            <div class="stepper-container" style="margin-top: 0; margin-bottom: 3rem;">
+                <div class="step active">
+                    <div class="step-circle">1</div>
+                    <span>DEFINE</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-circle">2</div>
+                    <span>GENERATE</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <span>REVIEW</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-circle">4</div>
+                    <span>PAYMENT</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-circle">5</div>
+                    <span>LAUNCH</span>
+                </div>
+            </div>
+
+            <!-- STEP 1: DEFINE -->
+            <div id="step-1" class="step-content">
+                <div class="create-survey-grid">
+                    <!-- Left Column -->
+                    <div class="survey-form-col">
+
+                        <!-- Target Audience -->
+                        <div class="form-section">
+                            <div class="section-header-row">
+                                <div class="section-icon icon-users is-animated-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="12" cy="12" r="10" stroke-opacity="0.5"></circle>
+                                        <path d="M2 12h20"></path>
+                                        <path
+                                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <h3>Target Audience</h3>
+                            </div>
+
+                            <!-- Survey Title (NEW) -->
+                            <div class="form-group" style="margin-bottom: 2rem;">
+                                <label
+                                    style="font-size: 0.9rem; font-weight: 600; color: #374151; margin-bottom: 0.5rem; display: block;">
+                                    Survey Title
+                                </label>
+                                <input type="text" id="survey-title-input" class="input-field"
+                                    placeholder="e.g. Q3 Customer Satisfaction Pulse"
+                                    style="font-size: 1.1rem; padding: 0.8rem 1rem; border-color: #E5E7EB;">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label-row">
+                                        Age Range
+                                        <span class="range-badge" id="age-display">18 - 65+</span>
+                                    </label>
+                                    <!-- Dual Slider Container -->
+                                    <div class="dual-range-container">
+                                        <div class="slider-track" id="age-track"></div>
+                                        <input type="range" id="age-slider-min" min="18" max="80" value="25"
+                                            class="dual-range">
+                                        <input type="range" id="age-slider-max" min="18" max="80" value="55"
+                                            class="dual-range">
+                                    </div>
+                                    <div class="range-labels">
+                                        <span>18</span><span>30</span><span>45</span><span>60</span><span>80+</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Financial Situation</label>
+                                    <select class="input-field styled-select" id="financial-select">
+                                        <option value="Under 700 manat">Under 700 manat</option>
+                                        <option value="700 - 1500 manat">700 - 1500 manat</option>
+                                        <option value="1500 - 3000 manat" selected>1500 - 3000 manat</option>
+                                        <option value="3000 - 5000 manat">3000 - 5000 manat</option>
+                                        <option value="5000 manat +">5000 manat +</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <select class="input-field styled-select" id="location-select">
+                                        <option value="Absheron">Absheron</option>
+                                        <option value="Aran">Aran</option>
+                                        <option value="Daglig Shirvan">Daglig Shirvan</option>
+                                        <option value="Ganja-Dashkasan">Ganja-Dashkasan</option>
+                                        <option value="Gazakh-Tovuz">Gazakh-Tovuz</option>
+                                        <option value="Guba-Khachmaz">Guba-Khachmaz</option>
+                                        <option value="Karabakh">Karabakh</option>
+                                        <option value="Lankaran-Astara">Lankaran-Astara</option>
+                                        <option value="Mil-Mughan">Mil-Mughan</option>
+                                        <option value="Nakhchivan">Nakhchivan</option>
+                                        <option value="Sheki-Zagatala">Sheki-Zagatala</option>
+                                        <option value="Shirvan-Salyan">Shirvan-Salyan</option>
+                                        <option value="East Zangezur">East Zangezur</option>
+                                        <option value="Baku" selected>Baku</option>
+                                        <option value="Global">Global</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Interests</label>
+                                    <div class="tags-input-container" id="interests-container">
+                                        <!-- Populated via JS -->
+                                        <span class="tag-pill-add" id="add-interest-btn">+ Add</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Gender Target</label>
+                                    <select class="input-field styled-select" id="gender-select">
+                                        <option value="Any" selected>Any</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Education Target</label>
+                                    <select class="input-field styled-select" id="education-select">
+                                        <option value="Any" selected>Any</option>
+                                        <option value="High School">High School</option>
+                                        <option value="Bachelor's">Bachelor's</option>
+                                        <option value="Master's">Master's</option>
+                                        <option value="PhD">PhD</option>
+                                        <option value="Vocational">Vocational</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Scope -->
+                        <div class="form-section">
+                            <div class="section-header-row">
+                                <div class="section-icon icon-settings">⚙️</div>
+                                <h3>Survey Scope</h3>
+                            </div>
+                            <div class="form-row" style="align-items: center;">
+                                <div class="form-group">
+                                    <label>Number of Questions (5-25)</label>
+                                    <div class="counter-control">
+                                        <button class="counter-btn" id="btn-dec-q">−</button>
+                                        <input type="text" class="counter-val" id="q-count" value="10" readonly>
+                                        <button class="counter-btn" id="btn-inc-q">+</button>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="flex: 2;">
+                                    <label class="form-label-row">
+                                        Required Respondents
+                                        <span class="highlight-text-orange" id="resp-display">500</span>
+                                    </label>
+                                    <select class="input-field styled-select" id="resp-select">
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                        <option value="250">250</option>
+                                        <option value="500" selected>500</option>
+                                        <option value="1000">1000</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- AI -->
+                        <div class="form-section">
+                            <div class="section-header-row">
+                                <div class="section-icon icon-ai">✨</div>
+                                <h3>AI Assistant</h3>
+                            </div>
+                            <p class="ai-desc">Describe your survey goal and our AI will draft scientifically validated questions for you.</p>
+                            <div style="display:inline-flex; align-items:center; gap:0.4rem; margin-bottom:0.85rem; background:#EFF6FF; color:#1D4ED8; border:1px solid #DBEAFE; border-radius:999px; padding:0.3rem 0.7rem; font-size:0.75rem; font-weight:700;">
+                                AI assistant connected
+                            </div>
+                            <textarea class="ai-textarea" id="ai-prompt-input"
+                                placeholder="Example: I want to understand why Gen Z users are switching from traditional banking apps to neobanks in the European market..."></textarea>
+                            <div style="margin-top:0.85rem;">
+                                <div id="ai-status-message" style="font-size:0.78rem; color:#6B7280; margin-top:0.35rem;">AI service ready. Generated questions will use the configured backend.</div>
+                            </div>
+                        </div>
+
+                        <button id="btn-generate" class="btn btn-primary btn-full btn-large btn-glow"
+                            style="margin-top: 2rem;">
+                            Generate Questions 🚀
+                        </button>
+                    </div>
+                    <!-- Summary Column Removed -->
+                </div>
+            </div>
+
+            <!-- STEP 2: LOADING -->
+            <div id="step-2" class="step-content" style="display: none; text-align: center; padding: 4rem;">
+                <h2 style="font-size: 2rem; margin-bottom: 1rem;">✨ AI is crafting your survey...</h2>
+                <p style="color: #6B7280;">Analyzing audience demographics and optimal question patterns.</p>
+                <!-- Spinner could go here -->
+            </div>
+
+            <!-- STEP 3: REVIEW / CANVAS -->
+            <div id="step-3" class="step-content" style="display: none; width: 95%; max-width: 1400px; margin: 0 auto;">
+
+                <div class="canvas-grid">
+                    <!-- Left: AI Assistant -->
+                    <div class="ai-assistant-sidebar">
+                        <div class="ai-header">
+                            <div class="ai-icon-box">✨</div>
+                            <h3>AI Assistant</h3>
+                        </div>
+
+                        <label class="ai-label">WHAT DO YOU WANT TO ASK?</label>
+                        <textarea class="ai-input-dark" id="ai-refine-prompt"
+                            placeholder="e.g., Generate a 5-question survey about customer satisfaction for a coffee shop..."></textarea>
+
+                        <div class="ai-controls-row">
+                            <div style="flex:1;">
+                                <label class="ai-label">TONE</label>
+                                <select class="ai-select-dark">
+                                    <option>Professional</option>
+                                    <option>Casual</option>
+                                    <option>Friendly</option>
+                                </select>
+                            </div>
+                            <div style="width: 80px;">
+                                <label class="ai-label">QUESTIONS</label>
+                                <select class="ai-select-dark" id="refine-q-count">
+                                    <option>Auto</option>
+                                    <option>5</option>
+                                    <option>10</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button id="btn-refine-ai" class="btn btn-primary btn-full" style="margin-top: 1.5rem;">
+                            ✨ Generate Questions
+                        </button>
+
+                        <div class="ai-tips">
+                            <h4 class="ai-label">TIPS</h4>
+                            <ul>
+                                <li>Be specific about your audience.</li>
+                                <li>Mention key metrics (e.g., NPS).</li>
+                                <li>Keep questions neutral.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Center: Canvas -->
+                    <div class="survey-canvas">
+                        <div class="canvas-header">
+                            <div>
+                                <h3>Survey Canvas</h3>
+                                <span class="draft-badge"><span id="canvas-count">0</span> QUESTIONS DRAFTED</span>
+                            </div>
+                            <button id="btn-proceed-payment" class="btn btn-primary shadow-orange btn-launch-mega">
+                                Proceed to Payment →
+                            </button>
+                        </div>
+
+                        <div id="canvas-questions-list">
+                            <!-- Questions Rendered Here -->
+                        </div>
+
+                        <!-- Add Manually -->
+                        <div class="add-manual-box" id="btn-add-manual">
+                            <span>+</span> Add Question Manually
+                        </div>
+
+                        <!-- Floating Actions -->
+                        <div class="floating-actions">
+                            <button class="btn btn-white-outline" id="btn-preview-draft">
+                                👁️ Preview Draft
+                            </button>
+                            <button class="btn btn-white-outline" id="btn-save-draft">
+                                💾 Save Draft
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Summary (Removed) -->
+
+                </div>
+            </div>
+
+            <!-- STEP 4: PAYMENT -->
+            <div id="step-4" class="step-content" style="display: none; max-width: 960px; margin: 0 auto;">
+                <h2 style="margin-bottom: 2rem; color: #111827;">Checkout & Payment</h2>
+
+                <div style="max-width: 640px; margin: 0 auto;">
+                    <div style="background: white; border-radius: 18px; padding: 2rem; border: 1px solid #E5E7EB; box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);">
+                        <h3 style="margin-top: 0; margin-bottom: 1.5rem; color: #374151;">Order Summary</h3>
+
+                        <div style="margin-bottom: 2rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <span style="color: #6B7280;">Client Type</span>
+                                <span style="font-weight: 600; color: #111827;" id="summ-client-type">SME</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <span style="color: #6B7280;">Number of Questions</span>
+                                <span style="font-weight: 600; color: #111827;" id="summ-q-count">10</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <span style="color: #6B7280;">Target Respondents</span>
+                                <span style="font-weight: 600; color: #111827;" id="summ-resp-count">500</span>
+                            </div>
+                            <div style="height: 1px; background: #E5E7EB; margin: 1.5rem 0;"></div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 1.1rem; font-weight: 700; color: #374151;">Total Amount</span>
+                                <span style="font-size: 1.5rem; font-weight: 800; color: #10B981;"
+                                    id="summ-total-price">$0.00</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1.25rem; font-size: 0.86rem; color: #6B7280; line-height: 1.5;">
+                            You will be redirected to secure checkout to complete payment.
+                        </div>
+                    </div>
+                    <button id="btn-pay-launch" class="btn btn-primary btn-large shadow-orange" style="display: block; width: fit-content; min-width: 320px; margin: 1.5rem auto 0; transform: translateX(22px);">
+                        Continue to Secure Payment →
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 5: SUCCESS -->
+            <div id="step-5" class="step-content"
+                style="display: none; text-align: center; padding: 4rem; background: white; border-radius: 20px; max-width: 800px; margin: 0 auto; box-shadow: 0 10px 40px rgba(0,0,0,0.05);">
+
+                <div class="rocket-container">
+                    <img src="images/rocket_launch.png" alt="Rocket Launch" class="rocket-img">
+                    <div class="smoke-particles">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <h2 style="font-size: 2.5rem; font-weight: 800; color: #111827; margin-bottom: 1rem;">Survey Launched Successfully! 🚀</h2>
+                <p style="color: #6B7280; font-size: 1.1rem; line-height: 1.6; max-width: 600px; margin: 0 auto 3rem;">
+                    Your survey has been sent to <strong style="color: #E05D3A;">1,250 community members</strong>
+                    matching your profile.
+                    Sit back while we gather insights in real-time.
+                </p>
+
+                <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="client-dashboard.html" class="btn btn-primary btn-launch-mega"
+                        style="box-shadow: 0 4px 15px rgba(224, 93, 58, 0.4); text-decoration: none; padding: 1rem 3rem;">
+                        Go to Dashboard
+                    </a>
+                    <button onclick="location.reload()" class="btn btn-white-outline"
+                        style="padding: 1rem 2rem; font-size: 1.1rem; height: auto;">
+                        + Create New Survey
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/components.js"></script>
+    <script src="js/create-survey.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+</body>
+
+</html>
